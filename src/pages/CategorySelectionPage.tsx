@@ -1,11 +1,17 @@
 import { categories } from "../data/flashcards";
+import type { CategoryId } from "../data/flashcards";
 
 type CategorySelectionPageProps = {
   mode: "study" | "quiz";
   onBack: () => void;
+  onSelectCategory: (category: CategoryId) => void;
 };
 
-export function CategorySelectionPage({ mode, onBack }: CategorySelectionPageProps) {
+export function CategorySelectionPage({
+  mode,
+  onBack,
+  onSelectCategory
+}: CategorySelectionPageProps) {
   return (
     <main className="page">
       <section className="card">
@@ -19,14 +25,21 @@ export function CategorySelectionPage({ mode, onBack }: CategorySelectionPagePro
         <ul className="category-list">
           {categories.map((category) => (
             <li key={category.id} className="category-item">
-              <button type="button" className="category-button" disabled>
+              <button
+                type="button"
+                className="category-button"
+                onClick={() => onSelectCategory(category.id)}
+              >
                 <span className="category-name">{category.label}</span>
                 <span className="category-count">{category.cardCount} cards</span>
               </button>
             </li>
           ))}
         </ul>
-        <p className="note">Study and quiz flows will be wired up in later phases.</p>
+        <p className="note">
+          You’re starting {mode === "study" ? "a study session" : "a quiz session"} for the selected
+          category.
+        </p>
       </section>
     </main>
   );
