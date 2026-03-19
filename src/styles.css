@@ -183,6 +183,10 @@ button.ghost:hover {
   color: var(--muted);
 }
 
+.session-note {
+  margin-top: 1rem;
+}
+
 .study-area {
   display: flex;
   flex-direction: column;

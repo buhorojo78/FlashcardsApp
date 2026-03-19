@@ -1,17 +1,15 @@
-import { categories } from "../data/flashcards";
-import type { CategoryId } from "../data/flashcards";
+import { categories, type CategoryId } from "../data/flashcards";
 
-type CategorySelectionPageProps = {
+type Props = {
   mode: "study" | "quiz";
   onBack: () => void;
   onSelectCategory: (category: CategoryId) => void;
 };
 
-export function CategorySelectionPage({
-  mode,
-  onBack,
-  onSelectCategory
-}: CategorySelectionPageProps) {
+export function CategorySelectionPage({ mode, onBack, onSelectCategory }: Props) {
+  const heading = mode === "study" ? "Study Categories" : "Quiz Categories";
+  const sessionLabel = mode === "study" ? "a study session" : "a quiz session";
+
   return (
     <main className="page">
       <section className="card">
@@ -19,7 +17,7 @@ export function CategorySelectionPage({
           <button type="button" className="back-button" onClick={onBack}>
             ← Back
           </button>
-          <h2>{mode === "study" ? "Study Categories" : "Quiz Categories"}</h2>
+          <h2>{heading}</h2>
         </header>
         <p className="subtitle">Choose a category to begin.</p>
         <ul className="category-list">
@@ -37,8 +35,7 @@ export function CategorySelectionPage({
           ))}
         </ul>
         <p className="note">
-          You’re starting {mode === "study" ? "a study session" : "a quiz session"} for the selected
-          category.
+          You’re starting {sessionLabel} for the selected category.
         </p>
       </section>
     </main>

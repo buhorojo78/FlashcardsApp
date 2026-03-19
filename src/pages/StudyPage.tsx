@@ -1,4 +1,3 @@
-import { useMemo } from "react";
 import type { CategoryId } from "../data/flashcards";
 import { flashcards } from "../data/flashcards";
 import { Flashcard } from "../components/Flashcard";
@@ -9,12 +8,9 @@ type StudyPageProps = {
 };
 
 export function StudyPage({ category, onBack }: StudyPageProps) {
-  const cards = useMemo(
-    () => flashcards.filter((card) => card.category === category),
-    [category]
-  );
+  const categoryCards = flashcards.filter((card) => card.category === category);
 
-  const firstCard = cards[0];
+  const firstCard = categoryCards[0];
 
   return (
     <main className="page">
@@ -29,7 +25,7 @@ export function StudyPage({ category, onBack }: StudyPageProps) {
         {firstCard ? (
           <div className="study-area">
             <Flashcard spanish={firstCard.spanish} english={firstCard.english} />
-            <p className="note" style={{ marginTop: "1rem" }}>
+            <p className="note session-note">
               Phase 2 focuses on the flashcard flip interaction; session controls come next.
             </p>
           </div>

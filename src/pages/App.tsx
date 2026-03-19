@@ -18,19 +18,26 @@ export function App() {
   const [page, setPage] = useState<AppPage>("home");
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | null>(null);
 
+  type SessionPage = "study-session" | "quiz-session";
+
+  const goHome = () => setPage("home");
+  const goToSession =
+    (sessionPage: SessionPage) =>
+    (category: CategoryId): void => {
+      setSelectedCategory(category);
+      setPage(sessionPage);
+    };
+
   if (page === "stats") {
-    return <StatsPage onBack={() => setPage("home")} />;
+    return <StatsPage onBack={goHome} />;
   }
 
   if (page === "study-categories") {
     return (
       <CategorySelectionPage
         mode="study"
-        onBack={() => setPage("home")}
-        onSelectCategory={(category) => {
-          setSelectedCategory(category);
-          setPage("study-session");
-        }}
+        onBack={goHome}
+        onSelectCategory={goToSession("study-session")}
       />
     );
   }
@@ -39,11 +46,8 @@ export function App() {
     return (
       <CategorySelectionPage
         mode="quiz"
-        onBack={() => setPage("home")}
-        onSelectCategory={(category) => {
-          setSelectedCategory(category);
-          setPage("quiz-session");
-        }}
+        onBack={goHome}
+        onSelectCategory={goToSession("quiz-session")}
       />
     );
   }
